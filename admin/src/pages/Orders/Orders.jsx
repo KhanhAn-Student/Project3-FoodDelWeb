@@ -86,43 +86,47 @@ const Orders = ({ url }) => {
         <img src={assets.search_icon} alt="" />
       </div>
       <div className="order-list">
-        {filteredOrders.map((order, index) => (
-          <div key={index} className='order-item'>
-            <img src={assets.parcel_icon} alt="" />
-            <div>
-              <p className='order-item-food'>
-                {order.items.map((item, index) => {
-                  if (index === order.items.length - 1) {
-                    return item.name + " x " + item.quantity
-                  }
-                  else {
-                    return item.name + " x " + item.quantity + ", "
-                  }
-                })}
-              </p>
-              <p className="order-item-name">{order.address.firstName + " " + order.address.lastName}</p>
-              <div className="order-item-address">
-                <p>{order.address.street + ","}</p>
-                <p>{order.address.city + ", " + order.address.state + ", " + order.address.country + ", " + order.address.zipcode}</p>
-              </div>
-              <p className='order-item-phone'>{order.address.phone}</p>
-            </div>
-            <p>Món : {order.items.length}</p>
-            <p>${order.amount}</p>
-            <select onChange={(event) => statusHandler(event, order._id)} value={order.status} className='order-status'>
-              <option value="Food Processing">Đang chế biến</option>
-              <option value="Out for delivery">Đang giao hàng</option>
-              <option value="Delivered">Đã giao</option>
-            </select>
-            <button
-              onClick={() => removeOrderHandler(order._id)}
-              className='order-delete-btn'
-              title="Xóa đơn hàng"
-            >
-              Xóa
-            </button>
+        {filteredOrders.length === 0 ? (
+          <div className="order-empty-state">
+            <p>Không tìm thấy đơn hàng phù hợp</p>
           </div>
-        ))}
+        ) : (
+          filteredOrders.map((order, index) => (
+            <div key={index} className='order-item'>
+              <img src={assets.parcel_icon} alt="" />
+              <div>
+                <p className='order-item-food'>
+                  {order.items.map((item, index) => {
+                    if (index === order.items.length - 1) {
+                      return item.name + " x " + item.quantity
+                    }
+                    else {
+                      return item.name + " x " + item.quantity + ", "
+                    }
+                  })}
+                </p>
+                <p className="order-item-name">{order.address.firstName + " " + order.address.lastName}</p>
+                <div className="order-item-address">
+                  <p>{order.address.street}</p>
+                </div>
+                <p className='order-item-phone'>{order.address.phone}</p>
+              </div>
+              <p>Món : {order.items.length}</p>
+              <p>${order.amount}</p>
+              <select onChange={(event) => statusHandler(event, order._id)} value={order.status} className='order-status'>
+                <option value="Food Processing">Đang chế biến</option>
+                <option value="Out for delivery">Đang giao hàng</option>
+                <option value="Delivered">Đã giao</option>
+              </select>
+              <button
+                onClick={() => removeOrderHandler(order._id)}
+                className='order-delete-btn'
+                title="Xóa đơn hàng"
+              >
+                Xóa
+              </button>
+            </div>
+          )))}
       </div>
 
       {/* Confirmation Modal */}

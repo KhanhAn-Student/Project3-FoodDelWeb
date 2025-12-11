@@ -11,6 +11,8 @@ export const StoreContextProvider = (props) => {
   const url = import.meta.env.VITE_API_URL || "http://localhost:4000";
   const [token, setToken] = useState("");
   const [food_list, setFoodList] = useState([])
+  const [searchTerm, setSearchTerm] = useState("");
+  const [showLogin, setShowLogin] = useState(false);
 
 
   const addToCart = async (itemId) => {
@@ -71,7 +73,7 @@ export const StoreContextProvider = (props) => {
     loadData();
   }, [])
 
-  const contextValue = {
+  const contextValue = React.useMemo(() => ({
     food_list,
     cartItems,
     setCartItems,
@@ -81,8 +83,11 @@ export const StoreContextProvider = (props) => {
     url,
     token,
     setToken,
-
-  };
+    searchTerm,
+    setSearchTerm,
+    showLogin,
+    setShowLogin
+  }), [food_list, cartItems, token, searchTerm, showLogin]);
 
   return (
     <StoreContext.Provider value={contextValue}>

@@ -1,0 +1,178 @@
+/* ============================================
+   EDIT PAGE - Modern Design
+   ============================================ */
+
+.edit {
+    width: 100%;
+    padding: 40px 4%;
+}
+
+.edit h2 {
+    font-size: 24px;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.edit form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 800px;
+}
+
+/* Image Upload Section */
+.edit-img-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.edit-img-upload p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.edit-img-upload img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 2px dashed #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.edit-img-upload img:hover {
+    border-color: #667eea;
+    transform: scale(1.02);
+}
+
+/* Form Fields */
+.edit-product-name,
+.edit-product-description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-product-name p,
+.edit-product-description p,
+.edit-category p,
+.edit-price p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+}
+
+.edit-product-name input,
+.edit-product-description textarea {
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.edit-product-name input:focus,
+.edit-product-description textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.edit-product-description textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Category and Price Row */
+.edit-category-price {
+    display: flex;
+    gap: 24px;
+}
+
+.edit-category,
+.edit-price {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-category select,
+.edit-price input {
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.edit-category select:focus,
+.edit-price input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Submit Button */
+.edit-btn {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    min-width: 160px;
+}
+
+.edit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.edit-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .edit {
+        padding: 30px 3%;
+    }
+
+    .edit-category-price {
+        flex-direction: column;
+    }
+
+    .edit form {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .edit {
+        padding: 20px 3%;
+    }
+
+    .edit h2 {
+        font-size: 20px;
+    }
+
+    .edit-btn {
+        width: 100%;
+    }
+}

@@ -72,8 +72,8 @@ const Add = ({ url }) => {
                             <option value="Sandwich">Bánh mì</option>
                             <option value="Cake">Bánh ngọt</option>
                             <option value="Pure Veg">Thuần chay</option>
-                            <option value="Pasta">Mì Ý</option>
-                            <option value="Noodles">Mì</option>
+                            <option value="Pasta">Cơm</option>
+                            <option value="Noodles">Bún</option>
                         </select>
                     </div>
                     <div className="add-price flex-col">

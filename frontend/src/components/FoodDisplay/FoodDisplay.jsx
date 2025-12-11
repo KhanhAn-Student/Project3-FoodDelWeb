@@ -5,11 +5,13 @@ import FoodItem from '../FoodItem/FoodItem.jsx'
 
 const FoodDisplay = ({ category }) => {
 
-  const { food_list } = React.useContext(StoreContext);
+  const { food_list, searchTerm } = React.useContext(StoreContext);
 
-  // Filter food items based on category
+  // Filter food items based on category and search term
   const filteredFoodList = food_list?.filter((item) => {
-    return category === "all" || category === item.category;
+    const matchesCategory = category === "all" || category === item.category;
+    const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchesCategory && matchesSearch;
   });
 
   return (
@@ -19,7 +21,7 @@ const FoodDisplay = ({ category }) => {
         {filteredFoodList && filteredFoodList.length > 0 ? (
           filteredFoodList.map((item, index) => (
             <FoodItem
-              key={index}
+              key={item._id}
               id={item._id}
               name={item.name}
               price={item.price}

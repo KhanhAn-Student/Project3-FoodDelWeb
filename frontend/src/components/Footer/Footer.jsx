@@ -32,7 +32,7 @@ const Footer = () => {
                 <div className="footer-content-right">
                     <h2>LIÊN HỆ</h2>
                     <ul>
-                        <li>SĐT: 0866188005</li>
+                        <li>SĐT: 0123 456 789</li>
                         <li>Email: anngockhanh0145@gmail.com</li>
                     </ul>
                 </div>

@@ -9,10 +9,11 @@ import LoginPopup from './components/LoginPopup/LoginPopup'
 import Verify from './pages/Verify/Verify'
 import MyOrders from './pages/MyOrders/MyOrders'
 import Introduce from './pages/Introduce/Introduce'
+import { StoreContext } from './context/StoreContext'
 
 const App = () => {
 
-  const [showLogin, setShowLogin] = React.useState(false);
+  const { showLogin, setShowLogin } = React.useContext(StoreContext);
 
   return (
     <>

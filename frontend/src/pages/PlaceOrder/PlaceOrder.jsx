@@ -10,7 +10,6 @@ const PlaceOrder = () => {
     lastName: "",
     email: "",
     street: "",
-    city: "",
     phone: ""
   })
   const onChangeHandler = (event) => {
@@ -54,8 +53,9 @@ const PlaceOrder = () => {
         </div>
         <input required name='email' onChange={onChangeHandler} value={data.email} type="email" placeholder='Email' />
         <input required name='street' onChange={onChangeHandler} value={data.street} type="text" placeholder='Địa chỉ' />
-        <input required name='city' onChange={onChangeHandler} value={data.city} type="text" placeholder='Thành phố' />
-        <input required name='phone' onChange={onChangeHandler} value={data.phone} type="text" placeholder='Số điện thoại' />
+        <div className="multi-fields">
+          <input required name='phone' onChange={onChangeHandler} value={data.phone} type="text" placeholder='Số điện thoại' />
+        </div>
       </div>
       <div className="place-order-right">
         <div className="cart-total">

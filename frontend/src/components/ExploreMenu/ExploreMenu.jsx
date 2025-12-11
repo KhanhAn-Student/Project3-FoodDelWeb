@@ -10,8 +10,8 @@ const ExploreMenu = ({ category, setCategory }) => {
         "Sandwich": "Bánh mì",
         "Cake": "Bánh ngọt",
         "Pure Veg": "Thuần chay",
-        "Pasta": "Mì Ý",
-        "Noodles": "Mì"
+        "Pasta": "Cơm",
+        "Noodles": "Bún"
     };
 
     return (

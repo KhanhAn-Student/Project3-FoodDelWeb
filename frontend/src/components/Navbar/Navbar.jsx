@@ -10,7 +10,8 @@ const Navbar = ({ setShowLogin }) => {
     const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
     const [scrolled, setScrolled] = React.useState(false);
 
-    const { getTotalCartAmount, token, setToken } = useContext(StoreContext)
+    const [showSearch, setShowSearch] = React.useState(false);
+    const { getTotalCartAmount, token, setToken, searchTerm, setSearchTerm } = useContext(StoreContext)
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -44,10 +45,28 @@ const Navbar = ({ setShowLogin }) => {
         }
     }
 
+    const [showProfileDropdown, setShowProfileDropdown] = React.useState(false);
+    const profileRef = React.useRef(null);
+
+    // Close dropdown when clicking outside
+    React.useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (profileRef.current && !profileRef.current.contains(event.target)) {
+                setShowProfileDropdown(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [profileRef]);
+
     const logout = () => {
         localStorage.removeItem("token");
         setToken("");
         navigate("/");
+        setShowProfileDropdown(false);
     }
 
     // Scroll detection for navbar shadow effect
@@ -72,7 +91,7 @@ const Navbar = ({ setShowLogin }) => {
 
     return (
         <div className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-            <Link to='/'><img src={assets.logo} alt="Food Del Logo" className='logo' /></Link>
+            <img src={assets.logo} alt="Food Del Logo" className='logo' onClick={() => handleMenuClick("home", "top")} />
 
             {/* Mobile Menu Toggle */}
             <div className={`navbar-menu-toggle ${mobileMenuOpen ? 'active' : ''}`} onClick={toggleMobileMenu}>
@@ -88,19 +107,28 @@ const Navbar = ({ setShowLogin }) => {
                 <li onClick={() => handleMobileMenuClick("contact-us", "footer")} className={menu === "contact-us" ? "active" : ""}>Liên hệ</li>
             </ul>
             <div className="navbar-right">
-                <img src={assets.search_icon} alt='' />
+                <div className={`navbar-search-container ${showSearch ? 'active' : ''}`}>
+                    <input
+                        type="text"
+                        placeholder="Tìm kiếm món ăn..."
+                        className={`navbar-search-input ${showSearch ? 'open' : ''}`}
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                    <img src={assets.search_icon} alt='' onClick={() => setShowSearch(!showSearch)} />
+                </div>
                 <div className="navbar-search-icon">
                     <Link to='/cart'><img src={assets.basket_icon} alt="" /></Link>
                     <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
                 </div>
                 {
                     !token ? <button onClick={() => setShowLogin(true)}>Đăng nhập</button>
-                        : <div className='navbar-profile'>
+                        : <div className='navbar-profile' ref={profileRef} onClick={() => setShowProfileDropdown(!showProfileDropdown)}>
                             <img src={assets.profile_icon} alt="" />
-                            <ul className="navbar-profile-dropdown">
-                                <li onClick={() => navigate('/myorders')}><img src={assets.bag_icon} alt="" />Đơn hàng</li>
+                            <ul className={`navbar-profile-dropdown ${showProfileDropdown ? "show" : ""}`}>
+                                <li onClick={(e) => { e.stopPropagation(); navigate('/myorders'); setShowProfileDropdown(false); }}><img src={assets.bag_icon} alt="" />Đơn hàng</li>
                                 <hr />
-                                <li onClick={logout}><img src={assets.logout_icon} alt="" />Đăng xuất</li>
+                                <li onClick={(e) => { e.stopPropagation(); logout(); }}><img src={assets.logout_icon} alt="" />Đăng xuất</li>
                             </ul>
                         </div>
                 }

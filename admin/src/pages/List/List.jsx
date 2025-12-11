@@ -4,9 +4,11 @@ import { useState } from 'react'
 import axios from 'axios'
 import { toast } from 'react-toastify'
 import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const List = ({ url }) => {
 
+  const navigate = useNavigate();
   const [list, setList] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -85,23 +87,50 @@ const List = ({ url }) => {
           <b>Giá</b>
           <b>Thao tác</b>
         </div>
-        {filteredList.map((item, index) => {
-          return (
-            <div key={index} className="list-table-format">
-              <img src={`${url}/images/` + item.image} alt="" />
-              <p>{item.name}</p>
-              <p className="item-category">{item.category}</p>
-              <p className="item-price">${item.price}</p>
-              <button
-                onClick={() => removeFood(item)}
-                className='item-delete-btn'
-                title="Xóa món ăn"
-              >
-                Xóa
-              </button>
-            </div>
-          )
-        })}
+        {filteredList.length === 0 ? (
+          <div className="list-empty-state">
+            <p>Không tìm thấy kết quả phù hợp</p>
+          </div>
+        ) : (
+          filteredList.map((item, index) => {
+            const categoryTranslations = {
+              "Salad": "Salad",
+              "Rolls": "Cuốn",
+              "Deserts": "Tráng miệng",
+              "Sandwich": "Bánh mì",
+              "Cake": "Bánh ngọt",
+              "Pure Veg": "Chay",
+              "Pasta": "Cơm",
+              "Noodles": "Bún",
+              "Rice": "Cơm",
+              "Soup": "Súp"
+            };
+            return (
+              <div key={index} className="list-table-format">
+                <img src={`${url}/images/` + item.image} alt="" />
+                <p>{item.name}</p>
+                <p className="item-category">{categoryTranslations[item.category] || item.category}</p>
+                <p className="item-price">{item.price.toLocaleString('vi-VN')} đ</p>
+                <div className="item-actions">
+                  <button
+                    onClick={() => navigate(`/edit/${item._id}`)}
+                    className='item-edit-btn'
+                    title="Sửa món ăn"
+                  >
+                    Sửa
+                  </button>
+                  <button
+                    onClick={() => removeFood(item)}
+                    className='item-delete-btn'
+                    title="Xóa món ăn"
+                  >
+                    Xóa
+                  </button>
+                </div>
+              </div>
+            )
+          })
+        )}
       </div>
 
       {/* Confirmation Modal */}

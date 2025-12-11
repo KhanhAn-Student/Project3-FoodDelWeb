@@ -13,6 +13,7 @@
     margin-top: 30px;
     gap: 30px;  
     row-gap: 50px;
+    min-height: 60vh; /* Prevent scroll jump when list is empty/small */
 }
 
 /* Empty State */

@@ -62,13 +62,106 @@
 /* Table Format */
 .list-table-format {
     display: grid;
-    grid-template-columns: 80px 2fr 1.2fr 1fr 120px;
+    grid-template-columns: 80px 2fr 1.2fr 1fr 200px;
     align-items: center;
     gap: 16px;
     padding: 16px 20px;
     border-bottom: 1px solid #f0f0f0;
     font-size: 14px;
     transition: background 0.2s ease;
+}
+
+.list-table-format:hover:not(.title) {
+    background: #f8f9fa;
+}
+
+/* Title Row */
+.list-table-format.title {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    border-bottom: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.list-table-format.title b {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Image */
+.list-table-format img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Category Badge */
+.item-category {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Price */
+.item-price {
+    color: #ff6b6b;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Action Buttons Container */
+.item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Edit Button */
+.item-edit-btn {
+    padding: 8px 16px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.item-edit-btn:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.item-edit-btn:active {
+    transform: translateY(0);
+}
+
+/* Delete Button */
+.item-delete-btn {
+    padding: 8px 16px;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    flex: 1;
 }
 
 .list-table-format:hover:not(.title) {
@@ -414,4 +507,14 @@
 /* Legacy cursor class */
 .cursor {
     cursor: pointer;
+}
+
+.list-empty-state {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 16px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    margin-top: 10px;
 }

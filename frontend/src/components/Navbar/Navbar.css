@@ -25,6 +25,7 @@
 .navbar .logo {
     width: 150px;
     transition: transform var(--transition-base);
+    cursor: pointer;
 }
 
 .navbar .logo:hover {
@@ -179,6 +180,42 @@
     }
 }
 
+/* Search Input Animation */
+.navbar-search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: #f0f2f5;
+    border-radius: 20px;
+    padding: 5px 15px;
+    transition: all 0.3s ease;
+}
+
+.navbar-search-container.active {
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    background: #fff;
+    border: 1px solid #e0e0e0;
+}
+
+.navbar-search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 0;
+    transition: width 0.3s ease;
+    font-size: 16px;
+    color: #333;
+}
+
+.navbar-search-input.open {
+    width: 200px;
+    margin-right: 10px;
+}
+
+.navbar-search-container img {
+    cursor: pointer;
+}
+
 /* ============================================
    PROFILE DROPDOWN
    ============================================ */
@@ -228,7 +265,7 @@
     box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.navbar-profile:hover .navbar-profile-dropdown {
+.navbar-profile-dropdown.show {
     display: block;
 }
 
