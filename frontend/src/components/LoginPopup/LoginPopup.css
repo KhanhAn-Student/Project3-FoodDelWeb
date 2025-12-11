@@ -1,0 +1,230 @@
+/* ============================================
+   LOGIN POPUP MODAL
+   ============================================ */
+.login-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--z-modal-backdrop);
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.login-popup-container {
+    place-self: center;
+    width: max(23vw, 360px);
+    max-width: 90%;
+    color: var(--text-secondary);
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px 36px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    font-size: var(--font-size-sm);
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* Title Section */
+.login-popup-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-primary);
+}
+
+.login-popup-title h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Close Button */
+.login-popup-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #f5f5f5;
+    color: #666;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    padding: 0;
+}
+
+.login-popup-close:hover {
+    background: #ff6b6b;
+    color: white;
+    transform: rotate(90deg);
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+}
+
+.login-popup-close:active {
+    transform: rotate(90deg) scale(0.95);
+}
+
+/* Input Fields */
+.login-popup-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-popup-inputs input {
+    outline: none;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--bg-light);
+    padding: 14px 16px;
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    transition: all var(--transition-fast);
+}
+
+.login-popup-inputs input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.login-popup-inputs input::placeholder {
+    color: var(--text-light);
+}
+
+/* Submit Button */
+.login-popup-container button {
+    border: none;
+    padding: 14px;
+    border-radius: var(--radius-full);
+    color: white;
+    background: var(--primary-gradient);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-popup-container button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.login-popup-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.login-popup-container button:hover::before {
+    opacity: 1;
+}
+
+.login-popup-container button:active {
+    transform: translateY(0);
+}
+
+/* Terms & Conditions */
+.login-popup-condition {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    margin-top: -8px;
+}
+
+.login-popup-condition input[type="checkbox"] {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.login-popup-condition p {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-relaxed);
+    margin: 0;
+}
+
+/* Toggle Text */
+.login-popup-container > p {
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.login-popup-container p span {
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: 600;
+    transition: color var(--transition-fast);
+}
+
+.login-popup-container p span:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .login-popup-container {
+        width: max(30vw, 340px);
+        padding: 28px 32px;
+        gap: 20px;
+    }
+
+    .login-popup-title h2 {
+        font-size: var(--font-size-xl);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .login-popup-container {
+        width: 90%;
+        min-width: 280px;
+        padding: 24px 28px;
+        gap: 18px;
+    }
+
+    .login-popup-title h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    .login-popup-inputs {
+        gap: 14px;
+    }
+
+    .login-popup-inputs input {
+        padding: 12px 14px;
+        font-size: var(--font-size-sm);
+    }
+
+    .login-popup-container button {
+        padding: 12px;
+        font-size: var(--font-size-sm);
+    }
+}

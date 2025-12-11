@@ -1,22 +1,30 @@
-# Environment variables
+# ============================
+#   ENVIRONMENT VARIABLES
+# ============================
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
-# Dependencies
+# ============================
+#   DEPENDENCIES
+# ============================
 node_modules/
 package-lock.json
 yarn.lock
 
-# Build outputs
+# ============================
+#   BUILD ARTIFACTS
+# ============================
 dist/
 build/
 .next/
 out/
+.cache/
+*.cache
 
-# Logs
+# ============================
+#   LOGS
+# ============================
 logs/
 *.log
 npm-debug.log*
@@ -24,35 +32,41 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
-# OS files
+# ============================
+#   OS FILES
+# ============================
 .DS_Store
 Thumbs.db
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
 ehthumbs.db
 Desktop.ini
 
-# IDE files
+# ============================
+#   IDE / EDITOR FILES
+# ============================
 .vscode/
 .idea/
 *.suo
-*.ntvs*
-*.njsproj
+*.sw*
+*.swp
+*.swo
 *.sln
-*.sw?
 
-# Testing
+# ============================
+#   TESTING
+# ============================
 coverage/
 .nyc_output/
 
-# Temporary files
+# ============================
+#   TEMPORARY
+# ============================
 *.tmp
 *.temp
-.cache/
+tmp/
+temp/
 
-# Uploads (if you want to ignore uploaded files)
-# Uncomment if needed:
+# ============================
+#   UPLOADS (optional)
+# ============================
 # backend/uploads/*
 # !backend/uploads/.gitkeep

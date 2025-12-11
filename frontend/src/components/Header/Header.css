@@ -1,0 +1,190 @@
+/* ============================================
+   HERO HEADER SECTION
+   ============================================ */
+.header {
+    height: 34vw;
+    min-height: 400px;
+    margin: 40px auto;
+    background: url('/header_img.png') no-repeat center;
+    background-size: cover;
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Gradient overlay for better text contrast */
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.4) 0%,
+        rgba(0, 0, 0, 0.2) 50%,
+        transparent 100%
+    );
+    z-index: 1;
+}
+
+.header-contents {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-self: start;
+    gap: 1.5vw;
+    max-width: 50%;
+    bottom: 10%;
+    left: 6vw;
+    z-index: 2;
+    animation: fadeIn 1s ease-out;
+}
+
+/* Typography */
+.header-contents h2 {
+    font-size: max(4.5vw, 28px);
+    color: white;
+    font-weight: 700;
+    line-height: var(--line-height-tight);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.5px;
+}
+
+.header-contents p {
+    font-size: max(1.1vw, 14px);
+    color: rgba(255, 255, 255, 0.95);
+    line-height: var(--line-height-relaxed);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* CTA Button */
+.header-contents button {
+    width: max(14vw, 140px);
+    padding: 14px 28px;
+    font-size: max(1.2vw, 15px);
+    font-weight: 600;
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-contents button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.header-contents button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+}
+
+.header-contents button:hover::before {
+    opacity: 1;
+}
+
+.header-contents button:active {
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Large tablets and small desktops */
+@media (max-width: 1050px) {
+    .header {
+        height: 36vw;
+        min-height: 380px;
+    }
+
+    .header-contents {
+        max-width: 55%;
+        gap: 1.8vw;
+    }
+
+    .header-contents h2 {
+        font-size: max(4vw, 26px);
+    }
+
+    .header-contents p {
+        font-size: max(1vw, 13px);
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .header {
+        height: 40vw;
+        min-height: 350px;
+        margin: 30px auto;
+        border-radius: var(--radius-lg);
+    }
+
+    .header-contents {
+        max-width: 65%;
+        gap: 2vw;
+        left: 5vw;
+        bottom: 8%;
+    }
+
+    .header-contents h2 {
+        font-size: max(3.5vw, 24px);
+    }
+
+    .header-contents p {
+        font-size: max(1.2vw, 12px);
+    }
+
+    .header-contents button {
+        width: max(16vw, 130px);
+        padding: 12px 24px;
+        font-size: max(1.3vw, 14px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .header {
+        height: 50vw;
+        min-height: 300px;
+        margin: 20px auto;
+        border-radius: var(--radius-md);
+    }
+
+    .header-contents {
+        max-width: 75%;
+        gap: 12px;
+        left: 4vw;
+        bottom: 6%;
+    }
+
+    .header-contents h2 {
+        font-size: 22px;
+    }
+
+    .header-contents p {
+        display: none; /* Hide description on very small screens */
+    }
+
+    .header-contents button {
+        width: 120px;
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}

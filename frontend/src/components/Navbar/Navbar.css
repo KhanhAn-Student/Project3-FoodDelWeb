@@ -1,0 +1,404 @@
+/* ============================================
+   NAVBAR - Modern Sticky Navigation
+   ============================================ */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all var(--transition-base);
+}
+
+/* Navbar shadow on scroll - add this class via JS */
+.navbar.scrolled {
+    box-shadow: var(--shadow-md);
+    padding: 15px 0;
+}
+
+/* Logo */
+.navbar .logo {
+    width: 150px;
+    transition: transform var(--transition-base);
+}
+
+.navbar .logo:hover {
+    transform: scale(1.05);
+}
+
+/* ============================================
+   NAVBAR MENU
+   ============================================ */
+.navbar-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+}
+
+.navbar-menu a,
+.navbar-menu li {
+    position: relative;
+    padding: 8px 4px;
+    transition: color var(--transition-fast);
+    cursor: pointer;
+}
+
+.navbar-menu a:hover,
+.navbar-menu li:hover {
+    color: var(--primary-color);
+}
+
+/* Active menu item - modern underline effect */
+.navbar-menu .active {
+    color: var(--primary-color);
+}
+
+.navbar-menu .active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary-gradient);
+    border-radius: var(--radius-full);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+    to {
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   NAVBAR RIGHT SECTION
+   ============================================ */
+.navbar-right {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.navbar-right img {
+    width: 24px;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.navbar-right img:hover {
+    transform: scale(1.1);
+}
+
+/* Sign In Button - Modern Gradient Style */
+.navbar button {
+    background: var(--primary-gradient);
+    color: white;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    border: none;
+    padding: 12px 32px;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.navbar button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.navbar button:hover::before {
+    opacity: 1;
+}
+
+.navbar button:active {
+    transform: translateY(0);
+}
+
+.navbar button span {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   CART ICON WITH BADGE
+   ============================================ */
+.navbar-search-icon {
+    position: relative;
+}
+
+.navbar-search-icon .dot {
+    position: absolute;
+    min-width: 10px;
+    min-height: 10px;
+    background: var(--primary-gradient);
+    border-radius: var(--radius-full);
+    top: -8px;
+    right: -5px;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* ============================================
+   PROFILE DROPDOWN
+   ============================================ */
+.navbar-profile {
+    position: relative;
+    cursor: pointer;
+}
+
+.navbar-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    border: 2px solid transparent;
+    transition: all var(--transition-base);
+}
+
+.navbar-profile:hover img {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.navbar-profile-dropdown {
+    position: absolute;
+    display: none;
+    right: 0;
+    top: calc(100% + 15px);
+    min-width: 180px;
+    z-index: var(--z-dropdown);
+    background: white;
+    padding: 12px 0;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    list-style: none;
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Dropdown arrow */
+.navbar-profile-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 20px;
+    width: 12px;
+    height: 12px;
+    background: white;
+    transform: rotate(45deg);
+    box-shadow: -2px -2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-profile:hover .navbar-profile-dropdown {
+    display: block;
+}
+
+.navbar-profile-dropdown li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.navbar-profile-dropdown li:hover {
+    background: var(--bg-light);
+    color: var(--primary-color);
+    padding-left: 24px;
+}
+
+.navbar-profile-dropdown img {
+    width: 20px;
+    height: 20px;
+    border: none;
+}
+
+.navbar-profile-dropdown hr {
+    margin: 8px 0;
+    border: none;
+    height: 1px;
+    background: var(--bg-light);
+}
+
+/* ============================================
+   MOBILE MENU TOGGLE (Hamburger)
+   ============================================ */
+.navbar-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-fast);
+}
+
+.navbar-menu-toggle:hover {
+    background: var(--bg-light);
+}
+
+.navbar-menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: var(--text-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+}
+
+/* Hamburger animation when active */
+.navbar-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.navbar-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.navbar-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .navbar .logo {
+        width: 130px;
+    }
+    
+    .navbar-menu {
+        gap: 20px;
+        font-size: var(--font-size-base);
+    }
+    
+    .navbar-right {
+        gap: 20px;
+    }
+    
+    .navbar button {
+        padding: 10px 24px;
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 0;
+    }
+    
+    .navbar .logo {
+        width: 120px;
+    }
+    
+    /* Hide desktop menu */
+    .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        padding: 20px;
+        box-shadow: var(--shadow-lg);
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        animation: slideDown 0.3s ease-out;
+    }
+    
+    .navbar-menu.active {
+        display: flex;
+    }
+    
+    .navbar-menu a {
+        padding: 15px 10px;
+        border-bottom: 1px solid var(--bg-light);
+    }
+    
+    .navbar-menu a:last-child {
+        border-bottom: none;
+    }
+    
+    /* Show hamburger menu */
+    .navbar-menu-toggle {
+        display: flex;
+    }
+    
+    .navbar-right {
+        gap: 15px;
+    }
+    
+    .navbar-right img {
+        width: 22px;
+    }
+    
+    .navbar button {
+        padding: 8px 20px;
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    .navbar .logo {
+        width: 100px;
+    }
+    
+    .navbar-right {
+        gap: 12px;
+    }
+    
+    .navbar-right img {
+        width: 20px;
+    }
+    
+    .navbar button {
+        padding: 8px 16px;
+        font-size: var(--font-size-xs);
+    }
+}
