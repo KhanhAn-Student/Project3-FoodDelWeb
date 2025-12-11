@@ -106,17 +106,21 @@
     margin-top: 8px;
 }
 
-.footer-social-icons img {
-    width: 36px;
-    height: 36px;
+.footer-social-icons img,
+.footer-social-icons svg {
+    width: 40px;
+    height: 40px;
     cursor: pointer;
     transition: all var(--transition-base);
-    border-radius: var(--radius-sm);
-    padding: 6px;
-    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%; /* Modern circular styling */
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    fill: #fff; /* For SVGs */
+    object-fit: cover;
 }
 
-.footer-social-icons img:hover {
+.footer-social-icons img:hover,
+.footer-social-icons svg:hover {
     background: var(--primary-color);
     transform: translateY(-4px) scale(1.1);
     box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);

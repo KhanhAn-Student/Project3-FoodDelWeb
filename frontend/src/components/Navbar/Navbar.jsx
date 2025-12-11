@@ -82,10 +82,10 @@ const Navbar = ({ setShowLogin }) => {
             </div>
 
             <ul className={`navbar-menu ${mobileMenuOpen ? 'active' : ''}`}>
-                <li onClick={() => handleMobileMenuClick("home", "top")} className={menu === "home" ? "active" : ""}>home</li>
-                <li onClick={() => handleMobileMenuClick("menu", "explore-menu")} className={menu === "menu" ? "active" : ""}>menu</li>
-                <Link to='/introduce' onClick={() => { setMenu("introduce"); setMobileMenuOpen(false); }} className={menu === "introduce" ? "active" : ""}>giới thiệu</Link>
-                <li onClick={() => handleMobileMenuClick("contact-us", "footer")} className={menu === "contact-us" ? "active" : ""}>contact us</li>
+                <li onClick={() => handleMobileMenuClick("home", "top")} className={menu === "home" ? "active" : ""}>Trang chủ</li>
+                <li onClick={() => handleMobileMenuClick("menu", "explore-menu")} className={menu === "menu" ? "active" : ""}>Thực đơn</li>
+                <Link to='/introduce' onClick={() => { setMenu("introduce"); setMobileMenuOpen(false); }} className={menu === "introduce" ? "active" : ""}>Giới thiệu</Link>
+                <li onClick={() => handleMobileMenuClick("contact-us", "footer")} className={menu === "contact-us" ? "active" : ""}>Liên hệ</li>
             </ul>
             <div className="navbar-right">
                 <img src={assets.search_icon} alt='' />
@@ -94,13 +94,13 @@ const Navbar = ({ setShowLogin }) => {
                     <div className={getTotalCartAmount() === 0 ? "" : "dot"}></div>
                 </div>
                 {
-                    !token ? <button onClick={() => setShowLogin(true)}>sign in</button>
+                    !token ? <button onClick={() => setShowLogin(true)}>Đăng nhập</button>
                         : <div className='navbar-profile'>
                             <img src={assets.profile_icon} alt="" />
                             <ul className="navbar-profile-dropdown">
-                                <li onClick={() => navigate('/myorders')}><img src={assets.bag_icon} alt="" />Orders</li>
+                                <li onClick={() => navigate('/myorders')}><img src={assets.bag_icon} alt="" />Đơn hàng</li>
                                 <hr />
-                                <li onClick={logout}><img src={assets.logout_icon} alt="" />Logout</li>
+                                <li onClick={logout}><img src={assets.logout_icon} alt="" />Đăng xuất</li>
                             </ul>
                         </div>
                 }

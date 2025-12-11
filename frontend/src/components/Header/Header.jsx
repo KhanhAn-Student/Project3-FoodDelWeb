@@ -3,11 +3,11 @@ import './Header.css'
 const Header = () => {
   return (
     <div className='header'>
-        <div className="header-contents">
-            <h2>Order your favourite food here</h2>
-            <p>Delicious food delivered to your doorstep. Experience the finest cuisine from top-rated restaurants in your area. Fast, fresh, and always hot - we guarantee satisfaction with every bite. Order now and enjoy exclusive discounts on your first meal!</p>
-            <button>View Menu</button>
-        </div>
+      <div className="header-contents">
+        <h2>Đặt món ăn yêu thích của bạn ngay tại đây</h2>
+        <p>Món ngon giao tận cửa. Trải nghiệm ẩm thực tuyệt vời từ những nhà hàng hàng đầu. Nhanh chóng, tươi ngon và luôn nóng hổi - chúng tôi đảm bảo sự hài lòng trong từng miếng ăn. Đặt ngay để nhận ưu đãi cho đơn hàng đầu tiên!</p>
+        <button>Xem Thực Đơn</button>
+      </div>
     </div>
   )
 }

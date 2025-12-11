@@ -74,11 +74,11 @@ const Orders = ({ url }) => {
 
   return (
     <div className='order add'>
-      <h3>Order Page</h3>
+      <h3>Quản lý đơn hàng</h3>
       <div className='search-container'>
         <input
           type="text"
-          placeholder="Search by Order ID or Customer Name"
+          placeholder="Tìm theo Mã đơn hoặc Tên khách..."
           className="search-bar"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -107,19 +107,19 @@ const Orders = ({ url }) => {
               </div>
               <p className='order-item-phone'>{order.address.phone}</p>
             </div>
-            <p>Items : {order.items.length}</p>
+            <p>Món : {order.items.length}</p>
             <p>${order.amount}</p>
             <select onChange={(event) => statusHandler(event, order._id)} value={order.status} className='order-status'>
-              <option value="Food Processing">Food Processing</option>
-              <option value="Out for delivery">Out for delivery</option>
-              <option value="Delivered">Delivered</option>
+              <option value="Food Processing">Đang chế biến</option>
+              <option value="Out for delivery">Đang giao hàng</option>
+              <option value="Delivered">Đã giao</option>
             </select>
             <button
               onClick={() => removeOrderHandler(order._id)}
               className='order-delete-btn'
-              title="Delete Order"
+              title="Xóa đơn hàng"
             >
-              Delete
+              Xóa
             </button>
           </div>
         ))}

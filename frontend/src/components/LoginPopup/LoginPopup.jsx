@@ -8,7 +8,7 @@ const LoginPopup = ({ setShowLogin }) => {
 
     const { url, setToken } = useContext(StoreContext)
 
-    const [currState, setCurrState] = React.useState("Login");
+    const [currState, setCurrState] = React.useState("Đăng nhập");
     const [data, setData] = useState({
         name: "",
         email: "",
@@ -22,7 +22,7 @@ const LoginPopup = ({ setShowLogin }) => {
     const onLogin = async (event) => {
         event.preventDefault()
         let newUrl = url;
-        if (currState === "Login") {
+        if (currState === "Đăng nhập") {
             newUrl += "/api/user/login"
         } else {
             newUrl += "/api/user/register"
@@ -56,21 +56,21 @@ const LoginPopup = ({ setShowLogin }) => {
                     </button>
                 </div>
                 <div className="login-popup-inputs">
-                    {currState === "Login" ? <></> : <input name='name' onChange={onChangeHandler} value={data.name} type="text" placeholder='Your name' required />}
+                    {currState === "Đăng nhập" ? <></> : <input name='name' onChange={onChangeHandler} value={data.name} type="text" placeholder='Tên của bạn' required />}
 
-                    <input name='email' onChange={onChangeHandler} value={data.email} type="email" placeholder='Your email' required />
-                    <input name='password' onChange={onChangeHandler} value={data.password} type="password" placeholder='Password' required />
+                    <input name='email' onChange={onChangeHandler} value={data.email} type="email" placeholder='Email của bạn' required />
+                    <input name='password' onChange={onChangeHandler} value={data.password} type="password" placeholder='Mật khẩu' required />
                 </div>
                 <button type='submit'>
-                    {currState === "Sign Up" ? "Create account" : "Login"}
+                    {currState === "Đăng ký" ? "Tạo tài khoản" : "Đăng nhập"}
                 </button>
                 <div className="login-popup-condition">
                     <input type="checkbox" required />
-                    <p>By continuing, you agree to our Terms of Service and Privacy Policy.</p>
+                    <p>Bằng cách tiếp tục, bạn đồng ý với Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi.</p>
                 </div>
-                {currState === "Login"
-                    ? <p>Create a new account ? <span onClick={() => setCurrState("Sign Up")}>Click here</span></p>
-                    : <p>Already have an account? <span onClick={() => setCurrState("Login")}>Login here</span></p>}
+                {currState === "Đăng nhập"
+                    ? <p>Bạn chưa có tài khoản? <span onClick={() => setCurrState("Đăng ký")}>Đăng ký ngay</span></p>
+                    : <p>Bạn đã có tài khoản? <span onClick={() => setCurrState("Đăng nhập")}>Đăng nhập ngay</span></p>}
 
 
             </form>

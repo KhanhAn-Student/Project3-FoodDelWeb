@@ -47,36 +47,36 @@ const PlaceOrder = () => {
   return (
     <form onSubmit={placeOrder} className='place-order'>
       <div className="place-order-left">
-        <p className="title">Delivery Information</p>
+        <p className="title">Thông tin giao hàng</p>
         <div className="multi-fields">
-          <input required name='firstName' onChange={onChangeHandler} value={data.firstName} type="text" placeholder='First name' />
-          <input required name='lastName' onChange={onChangeHandler} value={data.lastName} type="text" placeholder='Last name' />
+          <input required name='firstName' onChange={onChangeHandler} value={data.firstName} type="text" placeholder='Tên' />
+          <input required name='lastName' onChange={onChangeHandler} value={data.lastName} type="text" placeholder='Họ' />
         </div>
-        <input required name='email' onChange={onChangeHandler} value={data.email} type="email" placeholder='Email address' />
-        <input required name='street' onChange={onChangeHandler} value={data.street} type="text" placeholder='Street' />
-        <input required name='city' onChange={onChangeHandler} value={data.city} type="text" placeholder='City' />
-        <input required name='phone' onChange={onChangeHandler} value={data.phone} type="text" placeholder='Phone' />
+        <input required name='email' onChange={onChangeHandler} value={data.email} type="email" placeholder='Email' />
+        <input required name='street' onChange={onChangeHandler} value={data.street} type="text" placeholder='Địa chỉ' />
+        <input required name='city' onChange={onChangeHandler} value={data.city} type="text" placeholder='Thành phố' />
+        <input required name='phone' onChange={onChangeHandler} value={data.phone} type="text" placeholder='Số điện thoại' />
       </div>
       <div className="place-order-right">
         <div className="cart-total">
-          <h2>Cart Totals</h2>
+          <h2>Tổng giỏ hàng</h2>
           <div>
             <div className="cart-total-details">
-              <p>Subtotal</p>
+              <p>Tạm tính</p>
               <p>{getTotalCartAmount().toLocaleString('vi-VN')} đ</p>
             </div>
             <hr />
             <div className="cart-total-details">
-              <p>Delivery Fee</p>
+              <p>Phí giao hàng</p>
               <p>{getTotalCartAmount() === 0 ? 0 : (30000).toLocaleString('vi-VN')} đ</p>
             </div>
             <hr />
             <div className="cart-total-details">
-              <h3>Total</h3>
+              <h3>Tổng cộng</h3>
               <h3>{getTotalCartAmount() === 0 ? 0 : (getTotalCartAmount() + 30000).toLocaleString('vi-VN')} đ</h3>
             </div>
           </div>
-          <button type='submit'>Proceed to Payment</button>
+          <button type='submit'>Thanh toán</button>
         </div>
       </div>
     </form>

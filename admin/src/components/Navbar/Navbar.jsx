@@ -6,7 +6,7 @@ const Navbar = () => {
   return (
     <div className='navbar'>
       <img className='logo' src={assets.logo} alt="" />
-      <h2 className='admin-title'>Admin Panel</h2>
+      <h2 className='admin-title'>Trang Quản Trị</h2>
     </div>
   )
 }

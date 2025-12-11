@@ -10,12 +10,12 @@ const Cart = () => {
     <div className="cart">
       <div className="cart-items">
         <div className="cart-items-title">
-          <p>Items</p>
-          <p>Title</p>
-          <p>Price</p>
-          <p>Quantity</p>
-          <p>Total</p>
-          <p>Remove</p>
+          <p>Món</p>
+          <p>Tên</p>
+          <p>Giá</p>
+          <p>Số lượng</p>
+          <p>Tổng</p>
+          <p>Xóa</p>
         </div>
         <br />
         <hr />
@@ -41,24 +41,24 @@ const Cart = () => {
       </div>
       <div className="cart-bottom">
         <div className="cart-total">
-          <h2>Cart Totals</h2>
+          <h2>Tổng giỏ hàng</h2>
           <div>
             <div className="cart-total-details">
-              <p>Subtotal</p>
+              <p>Tạm tính</p>
               <p>{getTotalCartAmount().toLocaleString('vi-VN')} đ</p>
             </div>
             <hr />
             <div className="cart-total-details">
-              <p>Delivery Fee</p>
+              <p>Phí giao hàng</p>
               <p>{getTotalCartAmount() === 0 ? 0 : (30000).toLocaleString('vi-VN')} đ</p>
             </div>
             <hr />
             <div className="cart-total-details">
-              <h3>Total</h3>
+              <h3>Tổng cộng</h3>
               <h3>{getTotalCartAmount() === 0 ? 0 : (getTotalCartAmount() + 30000).toLocaleString('vi-VN')} đ</h3>
             </div>
           </div>
-          <button onClick={() => navigate('/order')}>Proceed to Checkout</button>
+          <button onClick={() => navigate('/order')}>Tiến hành thanh toán</button>
         </div>
       </div>
     </div>

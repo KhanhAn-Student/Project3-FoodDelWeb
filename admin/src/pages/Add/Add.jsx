@@ -48,40 +48,40 @@ const Add = ({ url }) => {
         <div className='add'>
             <form className='flex-col' onSubmit={onSubmitHandler}>
                 <div className="add-img-upload flex-col">
-                    <p>Upload Image</p>
+                    <p>Tải ảnh lên</p>
                     <label htmlFor="image">
                         <img src={image ? URL.createObjectURL(image) : assets.upload_area} alt="" />
                     </label>
                     <input onChange={(e) => setImage(e.target.files[0])} type="file" id="image" hidden required />
                 </div>
                 <div className="add-product-name flex-col">
-                    <p>Product Name</p>
-                    <input onChange={onChangeHandler} value={data.name} type="text" name='name' placeholder='Type here' />
+                    <p>Tên món</p>
+                    <input onChange={onChangeHandler} value={data.name} type="text" name='name' placeholder='Nhập tên món' />
                 </div>
                 <div className="add-product-description flex-col">
-                    <p>Product Description</p>
-                    <textarea onChange={onChangeHandler} value={data.description} name="description" rows="6" placeholder='Write content here' required></textarea>
+                    <p>Mô tả món ăn</p>
+                    <textarea onChange={onChangeHandler} value={data.description} name="description" rows="6" placeholder='Mô tả chi tiết món ăn' required></textarea>
                 </div>
                 <div className="add-category-price">
                     <div className="add-category flex-col">
-                        <p>Product Category</p>
+                        <p>Danh mục</p>
                         <select onChange={onChangeHandler} name="category" value={data.category}>
                             <option value="Salad">Salad</option>
-                            <option value="Rolls">Rolls</option>
-                            <option value="Deserts">Deserts</option>
-                            <option value="Sandwich">Sandwich</option>
-                            <option value="Cake">Cake</option>
-                            <option value="Pure Veg">Pure Veg</option>
-                            <option value="Pasta">Pasta</option>
-                            <option value="Noodles">Noodles</option>
+                            <option value="Rolls">Cuốn</option>
+                            <option value="Deserts">Tráng miệng</option>
+                            <option value="Sandwich">Bánh mì</option>
+                            <option value="Cake">Bánh ngọt</option>
+                            <option value="Pure Veg">Thuần chay</option>
+                            <option value="Pasta">Mì Ý</option>
+                            <option value="Noodles">Mì</option>
                         </select>
                     </div>
                     <div className="add-price flex-col">
-                        <p>Product Price</p>
+                        <p>Giá</p>
                         <input onChange={onChangeHandler} value={data.price} type="Number" name='price' placeholder='$20' />
                     </div>
                 </div>
-                <button type="submit" className='add-btn'>ADD</button>
+                <button type="submit" className='add-btn'>THÊM</button>
             </form>
         </div>
     )

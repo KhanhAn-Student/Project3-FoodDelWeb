@@ -65,11 +65,11 @@ const List = ({ url }) => {
   return (
     <div className='list add flex-col'>
       <div className="list-header">
-        <h3>All Foods List</h3>
+        <h3>Danh sách món ăn</h3>
         <div className="list-search">
           <input
             type="text"
-            placeholder="Search by name or category..."
+            placeholder="Tìm theo tên hoặc danh mục..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="list-search-input"
@@ -79,11 +79,11 @@ const List = ({ url }) => {
 
       <div className="list-table">
         <div className="list-table-format title">
-          <b>Image</b>
-          <b>Name</b>
-          <b>Category</b>
-          <b>Price</b>
-          <b>Action</b>
+          <b>Hình ảnh</b>
+          <b>Tên</b>
+          <b>Danh mục</b>
+          <b>Giá</b>
+          <b>Thao tác</b>
         </div>
         {filteredList.map((item, index) => {
           return (
@@ -95,9 +95,9 @@ const List = ({ url }) => {
               <button
                 onClick={() => removeFood(item)}
                 className='item-delete-btn'
-                title="Delete Item"
+                title="Xóa món ăn"
               >
-                Delete
+                Xóa
               </button>
             </div>
           )
