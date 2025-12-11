@@ -10,6 +10,8 @@ const Orders = ({ url }) => {
 
   const [orders, setOrders] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [orderToDelete, setOrderToDelete] = useState(null);
 
   const fetchAllOrders = async () => {
     const response = await axios.get(url + "/api/order/list");
@@ -30,6 +32,35 @@ const Orders = ({ url }) => {
     if (response.data.success) {
       await fetchAllOrders();
     }
+  }
+
+  const removeOrderHandler = (orderId) => {
+    // Show confirmation modal instead of window.confirm
+    setOrderToDelete(orderId);
+    setShowConfirmModal(true);
+  }
+
+  const confirmDelete = async () => {
+    try {
+      const response = await axios.post(url + "/api/order/remove", { orderId: orderToDelete });
+      if (response.data.success) {
+        toast.success("Order deleted successfully");
+        await fetchAllOrders();
+      } else {
+        toast.error("Failed to delete order");
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("Error deleting order");
+    } finally {
+      setShowConfirmModal(false);
+      setOrderToDelete(null);
+    }
+  }
+
+  const cancelDelete = () => {
+    setShowConfirmModal(false);
+    setOrderToDelete(null);
   }
 
   useEffect(() => {
@@ -83,9 +114,52 @@ const Orders = ({ url }) => {
               <option value="Out for delivery">Out for delivery</option>
               <option value="Delivered">Delivered</option>
             </select>
+            <button
+              onClick={() => removeOrderHandler(order._id)}
+              className='order-delete-btn'
+              title="Delete Order"
+            >
+              Delete
+            </button>
           </div>
         ))}
       </div>
+
+      {/* Confirmation Modal */}
+      {showConfirmModal && (
+        <div className="confirm-modal-overlay">
+          <div className="confirm-modal">
+            <div className="confirm-modal-header">
+              <h3>Xác Nhận Xóa Order</h3>
+            </div>
+            <div className="confirm-modal-body">
+              <p>Bạn có chắc chắn muốn xóa order này không?</p>
+              <p className="confirm-modal-warning">
+                ⚠️ Hành động này không thể hoàn tác!
+              </p>
+              {orderToDelete && (
+                <div className="confirm-modal-order-info">
+                  <p><strong>Order ID:</strong> {orderToDelete}</p>
+                </div>
+              )}
+            </div>
+            <div className="confirm-modal-footer">
+              <button
+                onClick={cancelDelete}
+                className="confirm-modal-cancel"
+              >
+                Hủy
+              </button>
+              <button
+                onClick={confirmDelete}
+                className="confirm-modal-confirm"
+              >
+                Xác Nhận Xóa
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

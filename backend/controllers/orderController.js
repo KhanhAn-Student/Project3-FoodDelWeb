@@ -35,7 +35,7 @@ const placeOrder = async (req, res) => {
                 product_data: {
                     name: "Delivery Charges",
                 },
-                unit_amount: 24000,
+                unit_amount: 30000,
             },
             quantity: 1,
         });
@@ -104,4 +104,16 @@ const updateStatus = async (req, res) => {
     }
 }
 
-export { placeOrder, verifyOrder, userOrders, listOrders, updateStatus };
+// api for removing/deleting order
+const removeOrder = async (req, res) => {
+    try {
+        await orderModel.findByIdAndDelete(req.body.orderId);
+        res.json({ success: true, message: "Order Removed" })
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: "Error" })
+    }
+}
+
+export { placeOrder, verifyOrder, userOrders, listOrders, updateStatus, removeOrder };
+
