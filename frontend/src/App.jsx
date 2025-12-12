@@ -9,7 +9,10 @@ import LoginPopup from './components/LoginPopup/LoginPopup'
 import Verify from './pages/Verify/Verify'
 import MyOrders from './pages/MyOrders/MyOrders'
 import Introduce from './pages/Introduce/Introduce'
+import Feedback from './pages/Feedback/Feedback'
 import { StoreContext } from './context/StoreContext'
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const App = () => {
 
@@ -17,6 +20,7 @@ const App = () => {
 
   return (
     <>
+      <ToastContainer />
       {showLogin ? <LoginPopup setShowLogin={setShowLogin} /> : <></>}
       <div className='app'>
         <Navbar setShowLogin={setShowLogin} />
@@ -27,6 +31,7 @@ const App = () => {
           <Route path='/verify' element={<Verify />} />
           <Route path='/myorders' element={<MyOrders />} />
           <Route path='/introduce' element={<Introduce />} />
+          <Route path='/feedback' element={<Feedback />} />
         </Routes>
       </div>
       <Footer />

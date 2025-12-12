@@ -104,7 +104,7 @@ const Navbar = ({ setShowLogin }) => {
                 <li onClick={() => handleMobileMenuClick("home", "top")} className={menu === "home" ? "active" : ""}>Trang chủ</li>
                 <li onClick={() => handleMobileMenuClick("menu", "explore-menu")} className={menu === "menu" ? "active" : ""}>Thực đơn</li>
                 <Link to='/introduce' onClick={() => { setMenu("introduce"); setMobileMenuOpen(false); }} className={menu === "introduce" ? "active" : ""}>Giới thiệu</Link>
-                <li onClick={() => handleMobileMenuClick("contact-us", "footer")} className={menu === "contact-us" ? "active" : ""}>Liên hệ</li>
+                <Link to='/feedback' onClick={() => { setMenu("feedback"); setMobileMenuOpen(false); }} className={menu === "feedback" ? "active" : ""}>Feedback</Link>
             </ul>
             <div className="navbar-right">
                 <div className={`navbar-search-container ${showSearch ? 'active' : ''}`}>
